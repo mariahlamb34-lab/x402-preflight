@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "sh.surge.neonlive/x402-preflight",
+  "title": "x402-preflight — x402 Pre-Pay Safety Linter & Receipt Verifier",
+  "description": "Zero-dependency x402 pre-pay safety linter, Ed25519 receipt verifier, and stdio MCP server",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/mariahlamb34-lab/x402-preflight",
+  "repository": {
+    "url": "https://github.com/mariahlamb34-lab/x402-preflight",
+    "source": "github",
+    "id": "1486993441"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/mariahlamb34-lab/x402-preflight/releases/download/v0.1.0/x402-preflight-0.1.0.mcpb",
+      "version": "0.1.0",
+      "fileSha256": "d8d6a4a1b3879bb579090c66ed31d6dd16e0ddee40d35ee946e8217d46cbf248",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
