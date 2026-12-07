@@ -1,0 +1,40 @@
+[build-system]
+requires = []
+build-backend = "_pep517"
+backend-path = ["."]
+
+[project]
+name = "x402-preflight"
+version = "0.1.0"
+description = "Zero-dependency x402 pre-pay safety linter, Ed25519 receipt verifier, stdio MCP server & GitHub Action"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "neonlive", email = "neonlive@neonlive.surge.sh" }
+]
+keywords = ["x402", "mcp", "ai-agents", "payments", "usdc", "security", "preflight", "ed25519", "github-action"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/mariahlamb34-lab/x402-preflight"
+Repository = "https://github.com/mariahlamb34-lab/x402-preflight.git"
+Issues = "https://github.com/mariahlamb34-lab/x402-preflight/issues"
+
+[project.scripts]
+x402-preflight = "x402_preflight.cli:main"

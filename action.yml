@@ -1,0 +1,86 @@
+name: "x402-preflight"
+description: "Zero-dependency x402 pre-pay safety linter, SSRF guard & budget gate"
+author: "neonlive"
+
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  url:
+    description: "Target x402 endpoint URL to check"
+    required: true
+  method:
+    description: "HTTP probe method (GET or POST)"
+    required: false
+    default: "GET"
+  max-price-usd:
+    description: "Optional maximum allowed USD price per request"
+    required: false
+    default: ""
+  check-well-known:
+    description: "Probe /.well-known/x402 for HTTP 200 valid JSON discovery (true/false)"
+    required: false
+    default: "false"
+  strict:
+    description: "Exit non-zero (2) on CAUTION verdicts (true/false)"
+    required: false
+    default: "false"
+  timeout:
+    description: "HTTP timeout in seconds"
+    required: false
+    default: "8.0"
+
+outputs:
+  verdict:
+    description: "Deterministic pre-pay verdict (PASS, CAUTION, or BLOCK)"
+    value: ${{ steps.run-preflight.outputs.verdict }}
+  json:
+    description: "Full JSON preflight diagnostic report"
+    value: ${{ steps.run-preflight.outputs.json }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run x402-preflight
+      id: run-preflight
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}/src"
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_METHOD: ${{ inputs.method }}
+        INPUT_MAX_PRICE_USD: ${{ inputs.max-price-usd }}
+        INPUT_CHECK_WELL_KNOWN: ${{ inputs.check-well-known }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        set -uo pipefail
+        args=("check" "$INPUT_URL" "--method" "$INPUT_METHOD" "--timeout" "$INPUT_TIMEOUT" "--json")
+        if [[ -n "$INPUT_MAX_PRICE_USD" ]]; then
+          args+=("--max-price-usd" "$INPUT_MAX_PRICE_USD")
+        fi
+        if [[ "$INPUT_CHECK_WELL_KNOWN" == "true" ]]; then
+          args+=("--check-well-known")
+        fi
+        if [[ "$INPUT_STRICT" == "true" ]]; then
+          args+=("--strict")
+        fi
+
+        set +e
+        result_json=$(python3 -m x402_preflight.cli "${args[@]}")
+        rc=$?
+        set -e
+
+        if [[ -z "$result_json" ]]; then
+          result_json="{}"
+        fi
+        verdict=$(python3 -c 'import json,sys; d=json.loads(sys.stdin.read()); print(d.get("verdict","ERROR"))' <<< "$result_json" 2>/dev/null || echo "ERROR")
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+        {
+          echo "json<<X402_PREFLIGHT_EOF"
+          printf '%s\n' "$result_json"
+          echo "X402_PREFLIGHT_EOF"
+        } >> "$GITHUB_OUTPUT"
+
+        printf '%s\n' "$result_json"
+        exit "$rc"
