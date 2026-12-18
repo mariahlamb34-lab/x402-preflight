@@ -1,5 +1,7 @@
 # x402-preflight
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mariahlamb34-lab-x402-preflight-f04f62b6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mariahlamb34-lab-x402-preflight-f04f62b6)
+
 [![CI](https://github.com/mariahlamb34-lab/x402-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/mariahlamb34-lab/x402-preflight/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](pyproject.toml)
